@@ -1,29 +1,38 @@
 import {media} from "./data.js";
 import {navigation} from "./components/navigation.js";
 import {hero} from "./components/hero.js";
-import {about,expertiseSection,thinkingSection,closing,footer} from "./components/sections.js";
-import {projectsSection} from "./components/projects.js";
+import {about, closing, footer} from "./components/sections.js";
+import {projectsSection, setupProjects} from "./components/projects.js";
+import {setupAlignment} from "./components/alignment.js";
 
 // 装配层：index.html 只负责引入入口模块；内容、组件、样式分别维护。
-const root=document.getElementById("app");
-root.innerHTML=navigation()+hero()+about()+projectsSection()+expertiseSection()+thinkingSection()+closing()+footer();
+const root = document.getElementById("app");
+root.innerHTML = `
+  ${navigation()}
+  <main>
+    ${hero()}
+    ${projectsSection()}
+    ${about()}
+    ${closing()}
+  </main>
+  ${footer()}
+`;
 
-const toggle=document.getElementById("menu-toggle");
-const menu=document.getElementById("mobile-menu");
-toggle.addEventListener("click",()=>{
-  const next=toggle.getAttribute("aria-expanded")!=="true";
-  toggle.setAttribute("aria-expanded",String(next));
-  toggle.setAttribute("aria-label",next?"关闭菜单":"打开菜单");
-  menu.classList.toggle("open",next);
-});
-menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
-  menu.classList.remove("open");
-  toggle.setAttribute("aria-expanded","false");
-  toggle.setAttribute("aria-label","打开菜单");
-}));
+const wechatButton = root.querySelector("[data-copy-wechat]");
+if (wechatButton) {
+  const status = root.querySelector(".contact-status");
+  wechatButton.addEventListener("click", async () => {
+    const wechatId = wechatButton.dataset.copyWechat;
+    try {
+      await navigator.clipboard.writeText(wechatId);
+      status.textContent = "微信号已复制";
+    } catch {
+      status.textContent = `请手动复制微信号 ${wechatId}`;
+    }
+  });
+}
 
-// 氛围图片先使用用户提供的参考素材，若图源失效则切到备用风景照。
-// 仅装饰性素材；不会声称其为真实项目摄影。
+// 优先加载随站点保存的风景图，读取失败后再尝试备用地址。
 document.querySelectorAll("[data-media]").forEach(img=>{
   const key=img.dataset.media;
   const fallback=media["fallback"+key.charAt(0).toUpperCase()+key.slice(1)];
@@ -34,3 +43,6 @@ document.querySelectorAll("[data-media]").forEach(img=>{
   };
   img.src=media[key];
 });
+
+setupProjects(root.querySelector("#work"));
+setupAlignment(root.querySelector(".alignment"));

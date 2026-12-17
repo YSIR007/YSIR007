@@ -1,6 +1,7 @@
 :root{
-  --bg:#f6f0e7;--ink:#2f2119;--ink-2:#5e4d40;--muted:#827163;
-  --brown:#3b271c;--line:rgba(57,38,25,.11);--cream:#fffaf3;
+  --bg:#f8f5ef;--ink:#30261e;--ink-2:#615346;--muted:#726351;
+  --brown:#382b21;--line:rgba(57,38,25,.16);--cream:#fffbf4;
+  --radius:24px;--olive:#5a6447;
   --pill:#ebe1d5;--glass:rgba(249,241,230,.67);--ease:cubic-bezier(.22,1,.36,1);
 }
 *{box-sizing:border-box}
@@ -15,9 +16,7 @@ h1,h2,h3,h4,p{margin:0}
 .serif{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;color:#806b5a;letter-spacing:.155em;font-size:10px;font-weight:650;text-transform:uppercase}
 .eyebrow:before{content:"";height:6px;width:6px;background:#b19b7f;border-radius:50%}
-.section-title{font-size:clamp(35px,4.6vw,64px);font-weight:400;line-height:1.08;letter-spacing:-.052em;margin:20px 0}
-.section-title em{color:#8d7360;font-weight:400}
-.section-desc{font-size:13.5px;color:var(--ink-2);line-height:1.85;max-width:480px}
+.section-title{font-size:clamp(34px,3.6vw,52px);font-weight:500;line-height:1.2;letter-spacing:-.04em;margin-bottom:clamp(26px,3vw,44px)}
 .loading-shell{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--brown)}
 .loading-shell strong{font-size:27px;font-weight:500}
 .loading-shell span,.noscript{font-size:12px;color:var(--muted)}
