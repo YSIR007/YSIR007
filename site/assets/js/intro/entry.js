@@ -1,5 +1,5 @@
-import {createWaterYScene} from "./scene.js?v=water-y-4";
-import {createWaterSurface} from "./water.js?v=water-y-4";
+import {createWaterYScene} from "./scene.js?v=water-y-6";
+import {createWaterSurface} from "./water.js?v=water-y-6";
 
 const intro = document.querySelector("#intro");
 const app = document.querySelector("#app");
@@ -62,6 +62,7 @@ function start() {
   let titleX = 0;
   let titleY = 0;
   let titleStrength = 0;
+  const titleMotionStartedAt = performance.now();
   const titleDisplacement = intro.querySelector("#intro-water-displacement");
   try {
     renderer = createWaterYScene(canvas, {reducedMotion: motion.matches});
@@ -91,19 +92,40 @@ function start() {
     showHome(focus);
   }
 
-  function animateTitleRipple() {
+  function animateTitleRipple(now = performance.now()) {
     titleX += (titleTargetX - titleX) * .18;
     titleY += (titleTargetY - titleY) * .18;
     titleStrength += (titleTargetStrength - titleStrength) * .18;
+    const elapsed = (now - titleMotionStartedAt) / 1000;
+    const floatY = Math.sin(elapsed * 1.24) * 4.2 + Math.sin(elapsed * .57 + 1.2) * 1.5;
+    const tilt = Math.sin(elapsed * .86 + .4) * 1.05 + Math.sin(elapsed * 1.7) * .28;
     title.style.setProperty("--wave-x", titleX.toFixed(2) + "px");
     title.style.setProperty("--wave-y", titleY.toFixed(2) + "px");
     title.style.setProperty("--wave-strength", titleStrength.toFixed(3));
+    title.style.setProperty("--wave-float-y", floatY.toFixed(2) + "px");
+    title.style.setProperty("--wave-tilt", tilt.toFixed(3) + "deg");
+    title.style.setProperty("--wave-tx", (titleX * .14).toFixed(2) + "px");
+    title.style.setProperty("--wave-ty", (titleY * .14 + floatY).toFixed(2) + "px");
+    title.style.setProperty("--wave-skew", (titleX * .004).toFixed(3) + "deg");
+    title.style.setProperty("--wave-highlight-x", (titleX * .72).toFixed(2) + "px");
+    title.style.setProperty("--wave-highlight-y", (titleY * .72 + floatY).toFixed(2) + "px");
+    title.style.setProperty("--wave-pseudo-x", (titleX * .18).toFixed(2) + "px");
+    title.style.setProperty("--wave-pseudo-y", (titleY * .18 + floatY).toFixed(2) + "px");
     titleDisplacement?.setAttribute("scale", (titleStrength * 26).toFixed(2));
-    if (Math.abs(titleTargetX - titleX) > .2 || Math.abs(titleTargetY - titleY) > .2 || Math.abs(titleTargetStrength - titleStrength) > .01) {
-      titleFrame = requestAnimationFrame(animateTitleRipple);
-    } else {
+    if (motion.matches) {
       titleFrame = 0;
+      title.style.setProperty("--wave-float-y", "0px");
+      title.style.setProperty("--wave-tilt", "0deg");
+      title.style.setProperty("--wave-tx", "0px");
+      title.style.setProperty("--wave-ty", "0px");
+      title.style.setProperty("--wave-skew", "0deg");
+      title.style.setProperty("--wave-highlight-x", "0px");
+      title.style.setProperty("--wave-highlight-y", "0px");
+      title.style.setProperty("--wave-pseudo-x", "0px");
+      title.style.setProperty("--wave-pseudo-y", "0px");
+      return;
     }
+    titleFrame = requestAnimationFrame(animateTitleRipple);
   }
 
   function setTitleRipple(clientX, clientY) {
