@@ -2,7 +2,7 @@
   --bg:#f8f5ef;--ink:#30261e;--ink-2:#615346;--muted:#726351;
   --brown:#382b21;--line:rgba(57,38,25,.16);--cream:#fffbf4;
   --radius:24px;--olive:#5a6447;
-  --pill:#ebe1d5;--glass:rgba(249,241,230,.67);--ease:cubic-bezier(.22,1,.36,1);
+  --pill:#ebe1d5;--glass:rgba(249,241,230,.67);--ease:cubic-bezier(.22,1,.36,1);--ease-io:cubic-bezier(.65,0,.35,1);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}

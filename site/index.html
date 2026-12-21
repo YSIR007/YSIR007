@@ -5,16 +5,15 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f8f5ef">
   <link rel="icon" type="image/svg+xml" href="./assets/images/mark.svg">
-  <meta name="description" content="YSIR007 的个人作品集，记录工业机器视觉、自动化与独立软件实践。">
-  <meta property="og:title" content="YSIR007 · 个人作品集">
-  <meta property="og:description" content="工业机器视觉、自动化系统与独立软件。">
-  <title>YSIR007 · 个人作品集</title>
+  <meta name="description" content="YSIR007 的个人品牌网站，记录视觉算法、工业视觉与边缘 AI 实践。">
+  <meta property="og:title" content="YSIR007 · 视觉算法工程师">
+  <meta property="og:description" content="视觉算法、工业视觉与边缘 AI 实践。">
+  <title>YSIR007 · 个人品牌</title>
   <script>
     // 先显示开屏底色，带章节锚点的链接仍直达正文。
     if (!location.hash) document.documentElement.classList.add("opening");
   </script>
-  <link rel="preload" href="./assets/fonts/great-vibes-welcome.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./assets/images/hero-coast.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="./assets/images/intro-generated-water.webp" as="image" fetchpriority="high">
   <link rel="preload" href="./assets/images/hero-portrait.png" as="image" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,19 +22,28 @@
   <link rel="stylesheet" href="./assets/css/layout.css?v=cards-2">
   <link rel="stylesheet" href="./assets/css/components.css?v=cards-2">
   <link rel="stylesheet" href="./assets/css/responsive.css?v=cards-2">
-  <link rel="stylesheet" href="./assets/css/intro.css?v=home-2">
+  <link rel="stylesheet" href="./assets/css/intro.css?v=water-y-4">
   <script type="module" src="./assets/js/main.js"></script>
-  <script type="module" src="./assets/js/intro/entry.js?v=home-2" onerror="document.documentElement.classList.remove('opening')"></script>
+  <script type="module" src="./assets/js/intro/entry.js?v=water-y-4" onerror="document.documentElement.classList.remove('opening')"></script>
 </head>
 <body>
   <a id="intro" class="intro" href="#top" role="button" draggable="false" aria-label="进入 YSIR007 的个人主页">
-    <canvas aria-hidden="true"></canvas>
+    <div class="intro-stage" aria-hidden="true">
+      <canvas class="intro-water-canvas"></canvas>
+      <canvas class="intro-canvas"></canvas>
+    </div>
     <span class="intro-sign" aria-hidden="true">Y</span>
-    <span class="intro-title" lang="en">Welcome to My World</span>
+    <span class="intro-title" lang="en" data-text="Welcome to My World">Welcome to My World</span>
+    <svg class="intro-filters" aria-hidden="true" width="0" height="0" focusable="false">
+      <filter id="intro-water-ripple" x="-20%" y="-40%" width="140%" height="180%" color-interpolation-filters="sRGB">
+        <feTurbulence id="intro-water-turbulence" type="fractalNoise" baseFrequency="0.012 0.045" numOctaves="2" seed="17" result="waterNoise" />
+        <feDisplacementMap id="intro-water-displacement" in="SourceGraphic" in2="waterNoise" scale="0" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
   </a>
   <div id="app" class="app-shell">
-    <div class="loading-shell"><strong>YSIR007</strong><span>个人作品集</span></div>
+    <div class="loading-shell"><strong>YSIR007</strong><span>视觉算法工程师</span></div>
   </div>
-  <noscript><div class="noscript">这是 YSIR007 的个人网站。请启用 JavaScript 查看完整作品集，也可以访问 <a href="https://github.com/YSIR007">GitHub</a>。</div></noscript>
+  <noscript><div class="noscript">这是 YSIR007 的个人品牌网站。请启用 JavaScript 查看完整案例，也可以访问 <a href="https://github.com/YSIR007">GitHub</a>。</div></noscript>
 </body>
 </html>
