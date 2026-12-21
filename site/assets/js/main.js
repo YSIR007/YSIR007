@@ -46,3 +46,23 @@ document.querySelectorAll("[data-media]").forEach(img=>{
 
 setupProjects(root.querySelector("#work"));
 setupAlignment(root.querySelector(".alignment"));
+
+// 让主页分区在进入视口时依次显现，保持内容在禁用脚本时仍可阅读。
+function setupReveal(scope){
+  const targets = scope.querySelectorAll(".cases-stage, .project, .profile-spread > section, .closing");
+  if (!("IntersectionObserver" in window)) return;
+  targets.forEach((target, index) => {
+    target.classList.add("reveal-item");
+    target.style.setProperty("--reveal-delay", `${Math.min(index, 3) * 24}ms`);
+  });
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    });
+  }, {threshold: .02, rootMargin: "0px 0px 18% 0px"});
+  targets.forEach(target => observer.observe(target));
+}
+
+setupReveal(root);

@@ -1,6 +1,6 @@
 # YSIR007 Digital Studio
 
-个人作品集以海岸全景开篇，下方独立展示暖灰底圆形头像、个人介绍和近期研究。关于和联系区域分别使用露台和落日海景。
+个人品牌网站以现有海岸首屏开篇，下方把三张风景图融入精选案例、个人方向、技术能力和联系入口。各区使用圆角大图、裁切、遮罩和悬浮信息卡片，内容顺序先建立视觉算法工程师身份，再展示项目证据。
 
 ## 目录架构
 
@@ -9,12 +9,12 @@
 - assets/css/layout.css：网站栅格、各大区域布局
 - assets/css/components.css：具体 UI 组件视觉
 - assets/css/responsive.css：移动端与平板适配
-- assets/js/data.js 维护项目、技术能力、联系方式和风景素材
+- assets/js/data.js 维护简历信息、项目、技术能力、联系方式和风景素材
 - assets/js/components/navigation.js：导航组件
 - assets/js/components/hero.js：首页首屏组件
+- assets/js/components/sections.js：关于、能力和联系模块
 - assets/js/components/projects.js 渲染作品卡片，处理分类筛选和作品介绍弹窗
 - assets/js/components/alignment.js 绘制图纸配准示意并处理滑块交互
-- assets/js/components/sections.js 渲染关于、能力和联系模块
 - assets/js/main.js 组装页面并处理图片加载失败
 
 ## 部署方式
@@ -45,8 +45,10 @@ wrangler.toml 指向 ./site。GitHub main 分支更新后，Cloudflare 自动部
 
 首屏头像使用本地原图 `assets/images/hero-portrait.png`。页面通过 `assets/css/components.css` 中的 `.hero-portrait img` 控制圆内取景，调整时无需裁剪原图。
 
-三张风景图保存在 `assets/images/`，路径和备用地址由 `assets/js/data.js` 维护。桌面端和移动端的取景分别在 `assets/css/layout.css` 和 `assets/css/responsive.css` 中调整。
+主页背景图保存在 `assets/images/`，路径和备用地址由 `assets/js/data.js` 维护。`about-terrace.webp` 用于案例区，`intro-generated-stairs.webp` 用于方向区，`intro-generated-water.webp` 用于技术能力区，`contact-sunset.webp` 用于联系区。与参考页完全相同的 `kb` 缓慢推近动画只用于 `hero-coast.webp`、`about-terrace.webp` 和 `contact-sunset.webp`，这三张图都按参考页的全尺寸 `object-fit: cover` 方式铺满容器。其余生成图保持静态，卡片使用半透明叠层。桌面端和移动端的取景分别在 `assets/css/layout.css` 和 `assets/css/responsive.css` 中调整。
 
-作品卡片按 `assets/js/data.js` 中的 `category` 分类，显示 `summary` 摘要。配置 `href` 的作品直接打开案例页，其他作品在弹窗内显示 `description` 和 `note`。封面使用 `assets/images/project-<visual>.webp`，其中 `visual` 对应作品数据中的标识。四张封面是生成的概念图，仅用于说明项目主题。
+简短履历信息、案例项目和技术能力集中维护在 `assets/js/data.js` 中。案例卡片按 `projects` 中的 `category` 分类，显示 `summary` 摘要。配置 `href` 的案例直接打开详情页，其他案例在弹窗内显示 `description`、项目结果和项目经历。封面使用 `cover` 或 `assets/images/project-<visual>.webp`，其中 `visual` 对应作品数据中的标识。现有封面是生成的概念图，仅用于说明项目主题。
 
-打开「跨模态几何匹配研究」可查看配准示意。拖动滑块可观察图纸与工件之间的位置和角度偏差如何缩小。图形使用示例轮廓，不代表实测数据。
+AI 智慧体育案例通过 `experience` 和 `outcomes` 展示项目经历与结果指标。`intro-generated-*.webp` 继续作为开屏动效的远中近三层素材，不单独增加图片区。
+
+微波组件尺寸测量机器人案例页集中说明工程图纸解析、现场图像定位、跨模态几何配准和机器人采集流程，并提供图纸轮廓与现场工件的交互配准示意。

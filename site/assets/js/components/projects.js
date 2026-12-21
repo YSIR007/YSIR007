@@ -16,7 +16,23 @@ function alignmentDemo(){
 }
 
 function projectImage(project){
-  return `<img src="./assets/images/project-${esc(project.visual)}.webp" width="168" height="112" loading="lazy" alt="">`;
+  const source = project.cover || `./assets/images/project-${esc(project.visual)}.webp`;
+  return `<img src="${esc(source)}" width="168" height="112" loading="lazy" alt="">`;
+}
+
+function projectOutcomes(project){
+  if (!project.outcomes?.length) return "";
+  return `<div class="project-outcomes" role="list" aria-label="项目结果">
+    ${project.outcomes.map(outcome => `<div role="listitem"><strong>${esc(outcome.value)}</strong><span>${esc(outcome.label)}</span></div>`).join("")}
+  </div>`;
+}
+
+function projectExperience(project){
+  if (!project.experience?.length) return "";
+  return `<section class="project-detail-block" aria-labelledby="${esc(project.visual)}-experience-title">
+    <h4 id="${esc(project.visual)}-experience-title">项目经历</h4>
+    <ul class="project-bullets">${project.experience.map(item => `<li>${esc(item)}</li>`).join("")}</ul>
+  </section>`;
 }
 
 function projectEntry(project, index){
@@ -54,7 +70,9 @@ function projectDialog(project){
         ${project.visual === "matching" ? "" : projectImage(project)}
         <p>${esc(project.description)}</p>
       </div>
-      <p>${esc(project.note)}</p>
+      ${projectOutcomes(project)}
+      ${projectExperience(project)}
+      ${project.note ? `<p>${esc(project.note)}</p>` : ""}
     </div>
   </dialog>`;
 }
@@ -62,13 +80,22 @@ function projectDialog(project){
 export function projectsSection(){
   const categories = ["", ...new Set(projects.map(project => project.category))];
   return `<section id="work" class="section wrap" aria-labelledby="work-title">
-    <div class="projects-heading">
-      <h2 class="section-title" id="work-title">代表作品</h2>
-      <div class="project-filters" role="group" aria-label="筛选作品">
-        ${categories.map(category => `<button type="button" data-filter="${esc(category)}" aria-pressed="${!category}" aria-controls="projects-grid">${esc(category || "全部")}</button>`).join("")}
+    <div class="cases-stage">
+      <img class="cases-stage-image" data-media="caseVisual" width="2688" height="1520" loading="lazy" alt="">
+      <div class="cases-stage-shade" aria-hidden="true"></div>
+      <div class="cases-stage-content">
+        <div class="projects-heading">
+          <div>
+            <span class="eyebrow">SELECTED CASES</span>
+            <h2 class="section-title" id="work-title">精选案例</h2>
+          </div>
+          <div class="project-filters" role="group" aria-label="筛选案例">
+            ${categories.map(category => `<button type="button" data-filter="${esc(category)}" aria-pressed="${!category}" aria-controls="projects-grid">${esc(category || "全部")}</button>`).join("")}
+          </div>
+        </div>
+        <div id="projects-grid" class="projects-grid">${projects.map(projectEntry).join("")}</div>
       </div>
     </div>
-    <div id="projects-grid" class="projects-grid">${projects.map(projectEntry).join("")}</div>
     ${projects.filter(project => !project.href).map(projectDialog).join("")}
   </section>`;
 }

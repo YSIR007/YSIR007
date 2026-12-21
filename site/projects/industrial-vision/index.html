@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f8f5ef">
   <link rel="icon" type="image/svg+xml" href="../../assets/images/mark.svg">
-  <meta name="description" content="YSIR007 的工业视觉案例，介绍从工程图纸到现场图像定位和设备采集的检测流程。">
-  <title>工业视觉检测与自动化系统 · YSIR007</title>
+  <meta name="description" content="YSIR007 的微波组件尺寸测量机器人案例，介绍从工程图纸到现场图像定位和设备采集的检测流程。">
+  <title>微波组件尺寸测量机器人 · YSIR007</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -22,12 +22,12 @@
 <body>
   <div id="site-navigation"></div>
   <main class="case-page wrap">
-    <a class="case-back" href="../../#work"><span aria-hidden="true">←</span> 返回作品列表</a>
+    <a class="case-back" href="../../#work"><span aria-hidden="true">←</span> 返回精选案例</a>
     <article>
       <header class="case-intro">
-        <span class="eyebrow">工程实践</span>
-        <h1>工业视觉检测与自动化系统</h1>
-        <p>从工程图纸上的检测点出发，用现场图像定位实物，并把位置交给设备执行采集。</p>
+        <span class="eyebrow">工程实践 · 机器视觉</span>
+        <h1>微波组件尺寸测量机器人</h1>
+        <p>从工程图纸上的检测点出发，用现场图像定位微波组件，并把测量位置交给机器人执行采集。</p>
       </header>
 
       <section class="case-flow" aria-labelledby="case-flow-title">
@@ -38,6 +38,23 @@
           <li><span class="case-step" aria-hidden="true">03</span><strong>几何映射</strong><span>对齐图纸与现场图像</span></li>
           <li><span class="case-step" aria-hidden="true">04</span><strong>设备采集</strong><span>上位机与机器人、PLC 协同</span></li>
         </ol>
+      </section>
+
+      <section class="case-section" aria-labelledby="alignment-title">
+        <h2 id="alignment-title">图纸与现场图像配准</h2>
+        <p>拖动滑块，观察图纸轮廓如何逐步贴合现场工件。示意用于解释配准过程，不代表实际测量数据。</p>
+        <figure class="alignment">
+          <figcaption>
+            <span>图纸配准示意</span>
+            <span class="alignment-key"><span>工件</span><span>图纸</span></span>
+          </figcaption>
+          <canvas width="1440" height="720" aria-hidden="true"></canvas>
+          <label class="alignment-control">
+            <span>错位</span>
+            <input type="range" min="0" max="100" value="35" aria-label="调整图纸与工件的对齐程度">
+            <span>对齐</span>
+          </label>
+        </figure>
       </section>
 
       <section class="case-section">
@@ -54,8 +71,12 @@
         <p>我关注图像清晰度、工件姿态以及图纸和实物的差异如何影响定位，并比较不同特征匹配方法在这些情况下的表现。</p>
       </section>
     </article>
-    <a class="case-back" href="../../#work"><span aria-hidden="true">←</span> 返回作品列表</a>
+    <a class="case-back" href="../../#work"><span aria-hidden="true">←</span> 返回精选案例</a>
   </main>
   <footer class="footer wrap"><strong>YSIR007</strong><span>© 2026 YSIR007</span></footer>
+  <script type="module">
+    import {setupAlignment} from "../../assets/js/components/alignment.js";
+    setupAlignment(document.querySelector(".alignment"));
+  </script>
 </body>
 </html>

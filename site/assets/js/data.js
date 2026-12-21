@@ -3,19 +3,23 @@
 export const media = {
   hero: "./assets/images/hero-coast.webp",
   fallbackHero: "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261021_093821_db49f268-cd69-4ac0-b92b-e0b8a7062322.png",
-  bento: "./assets/images/about-terrace.webp",
+  caseVisual: "./assets/images/about-terrace.webp",
+  bento: "./assets/images/intro-generated-stairs.webp",
   contact: "./assets/images/contact-sunset.webp",
+  ability: "./assets/images/intro-generated-water.webp",
+  fallbackCaseVisual: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1800&q=82",
   fallbackBento: "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1800&q=82",
+  fallbackAbility: "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1800&q=82",
   fallbackContact: "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1600&q=82"
 };
 export const projects = [
   {
-    title: "工业视觉检测与自动化系统",
-    type: "INDUSTRIAL VISION / ENGINEERING",
+    title: "微波组件尺寸测量机器人",
+    type: "EMBODIED AI / INDUSTRIAL VISION",
     category: "机器视觉",
-    summary: "根据图纸定位待检点，联动相机、机械臂和上位机采集图像。",
-    description: "连接工程图纸、工业相机、机械臂、PLC 与上位机，探索从目标定位、识别分割、坐标映射到自动化采集的完整检测闭环。",
-    tags: ["Python / OpenCV", "YOLO / OCR", "Robot / PLC"],
+    summary: "把工程图纸、现场成像和机器人测量串成一条自动化检测链路。",
+    description: "面向微波组件尺寸测量，连接 PDF 工程图、工业相机、机器人、PLC 与上位机，完成图纸检测点解析、现场工件定位、跨模态几何配准和自动化采集。",
+    tags: ["Python / OpenCV", "YOLO / OCR", "Homography / RANSAC", "Robot / PLC"],
     status: "工程实践",
     visual: "vision",
     href: "./projects/industrial-vision/"
@@ -32,48 +36,71 @@ export const projects = [
     visual: "orbis"
   },
   {
-    title: "PlayOrder · 业务 SaaS 探索",
-    type: "SAAS / BUSINESS WORKFLOW",
+    title: "AI 直播助手",
+    type: "AI APPLICATION / LIVE WORKFLOW",
     category: "独立软件",
-    summary: "梳理单店陪玩业务的接单与服务流程，让店员能跟进每一笔订单。",
-    note: "比如店员交接时，接手的人需要知道每笔订单由谁跟进、服务到了哪一步、接下来还要做什么。",
-    description: "围绕单店陪玩业务的接单、订单处理与服务流程，尝试将复杂业务规则转化为更易管理的软件系统。",
-    tags: ["SaaS", "Workflow", "Product"],
-    status: "产品探索",
+    summary: "让直播位、商品知识、AI 话术与语音播报在手机端形成完整工作流。",
+    note: "围绕直播位、商品事实、话术审核和播报计划，搭建从内容生成到手机口播的可追踪流程。",
+    description: "面向手机直播者的 AI 语音助手，连接直播位、商品知识、LLM/TTS 任务、音频缓存和弹幕问答，让内容生成与口播执行形成可追踪的工作流。",
+    tags: ["FastAPI", "LLM / TTS", "uni-app / Vue"],
+    status: "持续开发",
     visual: "playorder"
   },
   {
-    title: "跨模态几何匹配研究",
-    type: "COMPUTER VISION / APPLIED RESEARCH",
-    category: "机器视觉",
-    summary: "借助孔位和轮廓，在现场相机拍到的工件上找到图纸中的对应位置。",
-    note: "拖动滑块，观察金色图纸轮廓怎样与银灰色工件对齐。示意中只改变位置和角度，使用的是示例轮廓。",
-    description: "研究 PDF 工程图和真实相机图像间的几何配准，比较轮廓、孔槽结构、特征描述子与深度匹配模型的可靠性。",
-    tags: ["Homography", "LightGlue / UPAL", "RANSAC"],
-    status: "持续研究",
-    visual: "matching"
+    title: "AI 智慧体育动作评测",
+    type: "AI SPORTS / COMPUTER VISION",
+    category: "AI 智慧体育",
+    summary: "围绕体测动作识别、规则判定与边缘推理，构建从关键点到结果反馈的算法链路。",
+    description: "面向仰卧起坐、引体向上、立定跳远和 30 米绕杆跑等项目，使用 YOLO 检测与 YOLO-Pose 关键点提取，结合时序状态机、几何约束和边缘设备优化完成自动化评测。",
+    experience: [
+      "针对仰卧起坐、引体向上、立定跳远等体测项目，研发对应的目标检测算法。",
+      "采用 YOLOv8/v5 作为核心检测器，通过 YOLO-Pose 实时提取人体 18 个核心关键点，并针对特定场景叠加目标检测分支。",
+      "设计基于关键点时序轨迹的状态机算法，通过几何约束实现动作周期的精准分割与合规性判定，确保计数准确并自动识别违规动作。",
+      "针对多目标干扰、运动模糊及肢体遮挡，对 YOLO 关键点输出进行卡尔曼滤波平滑处理，结合时间序列特征增强，使动作识别准确率在极端情况下仍能稳定在 90% 以上。",
+      "针对 RK3588 硬件特性对 YOLO 模型进行 INT8 量化，通过优化 CPU 预处理和 NPU 多进程推理的并行流水线，将单帧全流程时延缩短 2 ms。",
+      "针对 30 米绕杆跑中的细长目标漏检问题，引入 P2 增强检测头并优化多尺度特征融合，实测 mAP50-95 提升 11.9%。",
+      "完成模型在 BM1684x 边缘计算设备上的部署与量化，通过 TPU 加速实现实时推理，实测准确率 90% 以上。"
+    ],
+    outcomes: [
+      {value: "90%+", label: "极端场景识别准确率"},
+      {value: "11.9%", label: "mAP50-95 提升"},
+      {value: "2 ms", label: "单帧全流程时延缩短"}
+    ],
+    tags: ["YOLO-Pose / 18 点关键点", "状态机 / 卡尔曼滤波", "RK3588 / BM1684x", "INT8 / NPU"],
+    status: "工程实践",
+    visual: "sports",
+    cover: "./assets/images/project-vision.webp"
   }
 ];
+export const employment = {
+  company: "四川优森科技有限公司",
+  period: "2025年02月 - 2026年01月"
+};
 export const expertise = [
   {
     title:"视觉感知与算法",
-    description:"目标检测与分割、OCR、缺陷分析、局部清晰度评价和图像处理。",
-    tags:["OpenCV","YOLO","PaddleOCR","Anomalib","Tenengrad"]
+    description:"从目标检测、姿态估计到图像处理，关注模型在真实场景中的稳定表现。",
+    tags:["Python","C++","PyTorch","OpenCV","YOLO","YOLO-Pose","DETR","CNN / RNN","Transformer","图像分类 / 分割"]
   },
   {
-    title:"几何与空间测量",
-    description:"相机标定、图纸到图像映射、结构匹配与激光轮廓测量。",
-    tags:["Homography","RANSAC","LightGlue","LoFTR","3D Profiling"]
+    title:"模型部署与加速",
+    description:"熟悉模型导出、量化和边缘设备部署，把算法交付到可运行的端侧环境。",
+    tags:["ONNX","RKNN","NCNN","BModel","Docker"]
   },
   {
-    title:"工业系统与边缘 AI",
-    description:"相机、机器人、PLC 和上位机协同，关注部署效率与系统稳定性。",
-    tags:["LabVIEW","Modbus TCP","Jetson Orin","TensorRT","ONNX"]
+    title:"图像处理与模型优化",
+    description:"通过特征增强、滤波、轻量化和结构优化，平衡精度、速度与部署成本。",
+    tags:["P2 检测头","卡尔曼滤波","Anchor 聚类","注意力机制","模型蒸馏"]
   },
   {
-    title:"软件工程与 AI 应用",
-    description:"从后端服务到前端产品，探索 LLM、Agent 与可复用的业务能力。",
-    tags:["FastAPI","PostgreSQL","React","TypeScript","Ollama / LLM"]
+    title:"工程协作与 AI 应用",
+    description:"用服务接口、日志工具和版本管理支撑算法迭代，探索 Agent 与独立软件。",
+    tags:["FastAPI","Git","Linux","Python","Agent / LLM"]
+  },
+  {
+    title:"AI 智慧体育",
+    description:"围绕动作识别、体测规则与边缘推理，构建从人体关键点到动作结果反馈的完整算法链路。",
+    tags:["YOLO-Pose","18 点关键点","状态机","卡尔曼滤波","RK3588 / BM1684x"]
   }
 ];
 export const contactDetails = {
